@@ -533,6 +533,31 @@ section.tight {
     linear-gradient(135deg, #111827 0%, #05070B 100%);
 }
 
+/* Blue Hyphen and MarketHop: each mark on a light ground, no darkening overlay. */
+.work-card-image--brand-hyphen,
+.work-card-image--brand-markethop {
+  background: #F3F4F7;
+}
+
+.work-card-image--brand-hyphen::after,
+.work-card-image--brand-markethop::after {
+  display: none;
+}
+
+.hyphen-mark,
+.markethop-mark {
+  width: 132px;
+  height: 132px;
+}
+
+.work-card-body .work-availability {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--blue-light);
+  margin-bottom: 0;
+}
+
 .card-image-label {
   font-family: 'Cinzel', Georgia, serif;
   font-size: 36px;
