@@ -1152,3 +1152,261 @@ section.tight {
   color: var(--text);
   font-size: 15px;
 }
+
+/* --- Pricing --- */
+.pricing-lead {
+  max-width: 640px;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  margin-top: var(--space-2);
+}
+
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+}
+
+.price-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 28px;
+}
+
+.price-card--care {
+  border-color: rgba(200, 169, 107, 0.35);
+}
+
+.price-amount {
+  font-family: 'Inter', sans-serif;
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--text);
+  margin-bottom: var(--space-2);
+}
+
+.price-from,
+.price-per {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.price-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.price-list li {
+  position: relative;
+  padding-left: 18px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+}
+
+.price-list li:last-child {
+  margin-bottom: 0;
+}
+
+.price-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+
+.pricing-note {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-muted);
+  margin-top: var(--space-3);
+}
+
+@media (max-width: 768px) {
+  .pricing-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Phone nav: five links do not fit beside the name at 375 wide.
+   The name already links home, and Products stays one scroll below the portfolio. */
+@media (max-width: 600px) {
+  .site-nav {
+    padding: 0 16px;
+  }
+
+  .nav-logo {
+    font-size: 0.72rem;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+  }
+
+  .nav-links {
+    gap: 14px;
+  }
+
+  .nav-links a {
+    font-size: 12px;
+    letter-spacing: 0.02em;
+  }
+}
+
+/* --- Buy flow: price in the hero, a button on every card, three steps before the form --- */
+.hero-content .hero-price {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--gold);
+  margin-bottom: var(--space-3);
+  max-width: 560px;
+}
+
+.price-list {
+  margin-bottom: var(--space-3);
+}
+
+.price-cta {
+  margin-top: auto;
+  align-self: flex-start;
+}
+
+.steps {
+  list-style: none;
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-4);
+}
+
+.step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(200, 169, 107, 0.5);
+  color: var(--gold);
+  font-weight: 600;
+  margin-bottom: var(--space-1);
+}
+
+.steps h3 {
+  font-family: 'Inter', sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+
+.steps p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 768px) {
+  .steps {
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+  }
+
+  .price-cta {
+    align-self: stretch;
+    text-align: center;
+  }
+}
+
+/* Phone: keep the hero's button on the first screen now that a price line sits above it. */
+@media (max-width: 768px) {
+  .hero-logo {
+    max-width: 150px;
+  }
+
+  .hero-content {
+    padding-top: 96px;
+  }
+}
+
+/* --- Pricing page --- */
+.pricing-top {
+  padding-top: 140px;
+}
+
+.price-card.is-selected {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 1px var(--gold), 0 12px 32px var(--gold-glow);
+}
+
+.contact-picked {
+  display: inline-block;
+  padding: 8px 14px;
+  border: 1px solid rgba(200, 169, 107, 0.5);
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--gold);
+  margin-bottom: var(--space-2);
+}
+
+.contact-picked[hidden] {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .pricing-top {
+    padding-top: 104px;
+  }
+}
+
+/* The name links home, so the menu has no Home link. Keep the name on one line with clear air before the links. */
+.site-nav {
+  gap: 32px;
+}
+
+.nav-logo {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+@media (max-width: 900px) {
+  .nav-links {
+    gap: 20px;
+  }
+}
+
+@media (max-width: 600px) {
+  .site-nav {
+    gap: 12px;
+  }
+
+  .nav-links {
+    gap: 14px;
+  }
+}
+
+/* The care card has no button, so its list needs no space under it. */
+.price-card--care .price-list {
+  margin-bottom: 0;
+}
+
+/* Privacy and terms carry a small mark beside the name; at phone width it pushes the links off screen. */
+@media (max-width: 600px) {
+  .nav-logo img {
+    display: none;
+  }
+}
